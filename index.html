@@ -28,7 +28,7 @@
       color-scheme: light;
       font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
       --ink: #26364e;
-      --muted: #63798a;
+      --muted: #516676;
       --sky: #e6f8ff;
       --outline: #294663;
     }
@@ -118,9 +118,9 @@
       -webkit-tap-highlight-color: transparent;
       transition: transform .15s ease, box-shadow .15s ease, filter .15s ease;
     }
-    .game-link:nth-child(1) { --button: #8be4fb; }
-    .game-link:nth-child(2) { --button: #ffe18c; }
-    .game-link:nth-child(3) { --button: #a9eec3; }
+    .game-link[data-theme="flappy"] { --button: #8be4fb; }
+    .game-link[data-theme="battle"] { --button: #ffe18c; }
+    .game-link[data-theme="run"] { --button: #a9eec3; }
     .game-link:hover { filter: saturate(1.12) brightness(1.02); transform: translateY(-2px); box-shadow: 0 7px 0 var(--outline); }
     .game-link:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--outline); }
     .game-link:focus-visible { outline: 3px solid #fe774f; outline-offset: 5px; }
@@ -171,6 +171,7 @@
     }
     @media (prefers-reduced-motion: reduce) {
       .game-link { transition: none; }
+      .game-link:hover, .game-link:active { transform: none; }
     }
   </style>
 </head>
@@ -188,9 +189,9 @@
     </header>
 
     <main id="games" aria-label="בחירת משחק">
-      <a class="game-link" href="https://shalevg12.github.io/flappyBarber/"><span class="game-icon" aria-hidden="true">🐤</span><span class="game-label">ציפור מספרה</span><span class="arrow" aria-hidden="true">←</span></a>
-      <a class="game-link" href="https://shalevg12.github.io/barber-battle/"><span class="game-icon" aria-hidden="true">✌️</span><span class="game-label">אבן נייר ומספריים</span><span class="arrow" aria-hidden="true">←</span></a>
-      <a class="game-link" href="https://shalevg12.github.io/templeRunMaspera/"><span class="game-icon" aria-hidden="true">🏃</span><span class="game-label">טמפל מספרה</span><span class="arrow" aria-hidden="true">←</span></a>
+      <a class="game-link" data-theme="flappy" href="https://shalevg12.github.io/flappyBarber/"><span class="game-icon" aria-hidden="true">🐤</span><span class="game-label">ציפור מספרה</span><span class="arrow" aria-hidden="true">←</span></a>
+      <a class="game-link" data-theme="battle" href="https://shalevg12.github.io/barber-battle/"><span class="game-icon" aria-hidden="true">✌️</span><span class="game-label">אבן נייר ומספריים</span><span class="arrow" aria-hidden="true">←</span></a>
+      <a class="game-link" data-theme="run" href="https://shalevg12.github.io/templeRunMaspera/"><span class="game-icon" aria-hidden="true">🏃</span><span class="game-label">טמפל מספרה</span><span class="arrow" aria-hidden="true">←</span></a>
     </main>
 
     <footer>העיקר הבריאות והתסרוקת <span class="footer-heart">♥</span> 💈</footer>
@@ -201,35 +202,20 @@
       const games = window.BARBER_GAMES;
       if (!Array.isArray(games) || !games.length) return;
 
-      const names = {
-        "flappy-barber": "ציפור מספרה",
-        "barber-battle": "אבן נייר ומספריים",
-        "temple-run-maspera": "טמפל מספרה"
-      };
-      const icons = {
-        "flappy-barber": "🐤",
-        "barber-battle": "✌️",
-        "temple-run-maspera": "🏃"
-      };
-      const order = ["flappy-barber", "barber-battle", "temple-run-maspera"];
-      const ordered = [...games].sort((a, b) => {
-        const ai = order.indexOf(a.id);
-        const bi = order.indexOf(b.id);
-        return (ai < 0 ? order.length : ai) - (bi < 0 ? order.length : bi);
-      });
-      const links = ordered
+      const links = games
         .filter(game => typeof game.url === "string" && /^https:\/\//.test(game.url))
         .map(game => {
           const link = document.createElement("a");
           link.className = "game-link";
+          link.dataset.theme = game.theme;
           link.href = game.url;
           const icon = document.createElement("span");
           icon.className = "game-icon";
           icon.setAttribute("aria-hidden", "true");
-          icon.textContent = icons[game.id] || "🎮";
+          icon.textContent = game.icon || "🎮";
           const label = document.createElement("span");
           label.className = "game-label";
-          label.textContent = names[game.id] || game.name || "משחק";
+          label.textContent = game.portalName || game.name || "משחק";
           const arrow = document.createElement("span");
           arrow.className = "arrow";
           arrow.setAttribute("aria-hidden", "true");
