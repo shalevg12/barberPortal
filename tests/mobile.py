@@ -31,8 +31,11 @@ def local_only(route):
     url = route.request.url
     if url == "https://test.invalid/":
         route.fulfill(path=ROOT / "index.html")
+    elif url.startswith("https://test.invalid/assets/"):
+        asset = ROOT / "assets" / url.rsplit("/", 1)[1]
+        route.fulfill(path=asset)
     else:
-        route.abort()  # Start with JavaScript unavailable.
+        route.abort()  # Start with games.js unavailable.
 
 
 def run():
@@ -56,6 +59,7 @@ def exercise(page):
     urls = [f"https://shalevg12.github.io/{name}/" for name in expected]
     page.goto("https://test.invalid/")
     assert page.get_attribute("link[rel=canonical]", "href") == PORTAL
+    page.wait_for_selector(".hosts.painted")
     fallback = page.locator(".game-link").all_text_contents()
     for js in (False, True):
         if js:
@@ -65,6 +69,13 @@ def exercise(page):
         assert page.locator(".game-link").all_text_contents() == fallback
         assert page.locator(".game-link").evaluate_all("els=>els.map(e=>e.href)") == urls
         check_layout(page, ".game-link")
+    page.emulate_media(reduced_motion="reduce")
+    page.reload()
+    page.wait_for_selector(".hosts.painted")
+    page.route("**/costumes.svg", lambda route: route.abort())
+    page.reload()
+    assert page.locator(".hosts img:visible").count() == 2
+    check_layout(page, ".game-link")
     # Keep the exact printed QR artwork, even when adding new games.
     import hashlib
     qr = (ROOT / "assets/portal-qr.png").read_bytes()
