@@ -1,6 +1,20 @@
 /* Add, remove or reorder games here. The printed QR always points to this portal. */
 window.BARBER_GAMES = [
   {
+    id: "gabay-racing",
+    portalName: "גבי רייסינג",
+    hint: "מי נוהג ככה?!",
+    icon: "🏎️",
+    name: "גבי רייסינג",
+    englishName: "GABAY RACING",
+    label: "אבי וקוקו עולים על הכיסאות",
+    symbol: "🏎️ 💈",
+    description: "נוהגים בכיסאות המספרה, קופצים מעל גבעות, אוספים דלק ומנסים לשבור שיאים!",
+    category: "נהיגה • פיזיקה ומרוצים",
+    theme: "racing",
+    url: "https://shalevg12.github.io/gabay-racing/"
+  },
+  {
     id: "flappy-barber",
     portalName: "ציפור מספרה",
     hint: "נגיעה אחת ועפים",
@@ -15,20 +29,6 @@ window.BARBER_GAMES = [
     url: "https://shalevg12.github.io/flappyBarber/"
   },
   {
-    id: "barber-battle",
-    portalName: "אבן נייר ומספריים",
-    hint: "מי הראשון שיגיע לשלוש?",
-    icon: "✌️",
-    name: "קרב המספריים",
-    englishName: "BARBER BATTLE",
-    label: "אבי VS קוקו",
-    symbol: "✊ ✋ ✌️",
-    description: "אבן, נייר ומספריים — בוחרים את הספר שלכם, יוצאים לקרב ומגלים מי האלוף.",
-    category: "קרב • אבן נייר ומספריים",
-    theme: "battle",
-    url: "https://shalevg12.github.io/barber-battle/"
-  },
-  {
     id: "temple-run-maspera",
     portalName: "טמפל מספרה",
     hint: "קופצים, מחליקים ואוספים",
@@ -41,5 +41,19 @@ window.BARBER_GAMES = [
     category: "ריצה • שיאים ואתגרים",
     theme: "run",
     url: "https://shalevg12.github.io/templeRunMaspera/"
+  },
+  {
+    id: "barber-battle",
+    portalName: "אבן נייר ומספריים",
+    hint: "מי הראשון שיגיע לשלוש?",
+    icon: "✌️",
+    name: "קרב המספריים",
+    englishName: "BARBER BATTLE",
+    label: "אבי VS קוקו",
+    symbol: "✊ ✋ ✌️",
+    description: "אבן, נייר ומספריים — בוחרים את הספר שלכם, יוצאים לקרב ומגלים מי האלוף.",
+    category: "קרב • אבן נייר ומספריים",
+    theme: "battle",
+    url: "https://shalevg12.github.io/barber-battle/"
   }
 ];
