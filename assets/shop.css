@@ -51,6 +51,7 @@ main {display:grid;gap:clamp(13px,2.45dvh,23px);padding-block:clamp(14px,2.8dvh,
   background:var(--color);box-shadow:0 6px var(--ink),inset 0 5px #ffffff64,inset 0 -6px #1029440b;
   touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:transform .13s,box-shadow .13s;
 }
+[data-theme=racing] {--color:#ffad7c}
 [data-theme=battle] {--color:#ffdc65}
 [data-theme=run] {--color:#79edc0}
 .game-icon,.arrow {display:grid;place-items:center;border-radius:50%;aspect-ratio:1}
