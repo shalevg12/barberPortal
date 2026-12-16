@@ -2,10 +2,10 @@
 window.BARBER_GAMES = [
   {
     id: "gabay-racing",
-    portalName: "גבי רייסינג",
+    portalName: "גבאי רייסינג",
     hint: "מי נוהג ככה?!",
     icon: "🏎️",
-    name: "גבי רייסינג",
+    name: "גבאי רייסינג",
     englishName: "GABAY RACING",
     label: "אבי וקוקו עולים על הכיסאות",
     symbol: "🏎️ 💈",
