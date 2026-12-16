@@ -18,10 +18,11 @@ body::before {
   background:url(awning.svg) center bottom / 60px 28px repeat-x,linear-gradient(#fff7e9 calc(100% - 22px),transparent 0);
 }
 .page {
+  display:grid;grid-template-rows:auto 1fr auto;height:100vh;height:100dvh;max-height:1040px;
   max-width:476px; margin:auto;
   padding:calc(31px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) calc(13px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));
 }
-header {position:relative;isolation:isolate;margin:auto;width:min(100%,43dvh);font-size:min(4vw,1.86dvh,18px)}
+header {position:relative;isolation:isolate;margin:auto;width:min(100%,36dvh);font-size:min(4vw,1.86dvh,18px)}
 .hosts {
   position:relative; z-index:-1; aspect-ratio:390/264; margin-inline:-4%;
   background:url(sun.svg) top center/100% auto no-repeat;
@@ -43,10 +44,13 @@ h1 {
   margin:-1.36em auto 0;width:max-content;max-width:100%;font-weight:1000;transform:rotate(-2deg);
 }
 .subtitle {margin:-.33em auto 0;display:table;transform:rotate(2deg);font-weight:900;font-size:1.12em;background:#ffcf3d;border:2.5px solid;border-radius:1em;box-shadow:0 3px;padding:.12em 1.55em .22em}
-main {display:grid;gap:clamp(13px,2.45dvh,23px);padding-block:clamp(14px,2.8dvh,30px) clamp(17px,3.5dvh,36px)}
+main {
+  display:grid;grid-auto-rows:1fr;gap:clamp(11px,1.6dvh,18px);
+  padding-block:clamp(13px,2dvh,22px) clamp(16px,2.5dvh,26px);
+}
 .game-link {
   --color:#87e3ff;position:relative;display:grid;grid-template-columns:auto 1fr auto;align-items:center;
-  gap:clamp(6px,3vw,14px);min-height:clamp(67px,12.75dvh,113px);padding:8px clamp(9px,4vw,20px);
+  gap:clamp(6px,3vw,14px);min-height:54px;padding:3px clamp(9px,4vw,20px);
   border:3px solid;border-radius:clamp(18px,3.3dvh,30px);color:inherit;text-decoration:none;text-align:right;
   background:var(--color);box-shadow:0 6px var(--ink),inset 0 5px #ffffff64,inset 0 -6px #1029440b;
   touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:transform .13s,box-shadow .13s;
@@ -55,8 +59,9 @@ main {display:grid;gap:clamp(13px,2.45dvh,23px);padding-block:clamp(14px,2.8dvh,
 [data-theme=battle] {--color:#ffdc65}
 [data-theme=run] {--color:#79edc0}
 .game-icon,.arrow {display:grid;place-items:center;border-radius:50%;aspect-ratio:1}
-.game-icon {width:clamp(48px,min(19vw,8.7dvh),80px);background:var(--cream);border:2px solid white;font-size:29px;transition:transform .2s}
-[data-theme=flappy] .game-icon,[data-theme=battle] .game-icon,[data-theme=run] .game-icon {font-size:0;background:#ffffff9c center/110% no-repeat}
+.game-icon {width:clamp(42px,min(17vw,7.7dvh),80px);background:var(--cream);border:2px solid white;font-size:29px;transition:transform .2s}
+[data-theme=racing] .game-icon,[data-theme=flappy] .game-icon,[data-theme=battle] .game-icon,[data-theme=run] .game-icon {font-size:0;background:#ffffff9c center/110% no-repeat}
+[data-theme=racing] .game-icon {background-image:url(racing.svg)}
 [data-theme=flappy] .game-icon {background-image:url(flappy.svg)}
 [data-theme=battle] .game-icon {background-image:url(battle.svg)}
 [data-theme=run] .game-icon {background-image:url(run.svg)}
@@ -71,19 +76,25 @@ footer {font-size:clamp(14px,4vw,18px);font-weight:850}
 footer span {color:#D12F50}
 footer::after {display:block;content:"—  ✂  —";margin-top:.18em;font-size:19px}
 @media(hover:hover){.game-link:hover .game-icon{transform:rotate(-10deg) scale(1.06)}}
-@media(max-height:660px){
-  .page{padding-top:calc(24px + env(safe-area-inset-top))}
-  header{width:min(100%,39dvh)}
-  .game-label small,footer::after{display:none}
-  main{gap:14px;padding-block:16px 19px}
+@media(max-height:800px){
+  header{width:min(100%,32dvh)}
+  h1{font-size:3.4dvh;padding-inline:.35em}
+  footer::after{display:none}
+  .game-label small{margin-top:.18em}
 }
-@media(max-height:480px) and (min-width:600px){
-  .page{display:grid;grid-template-columns:36% 1fr;column-gap:24px;align-items:center;max-width:875px}
-  header{width:100%;font-size:11px}
+@media(max-height:700px){
+  header{width:min(100%,31dvh)}
+  h1{font-size:clamp(18px,3.25dvh,23px);padding-inline:.35em}
+  .game-label small{display:none}
+  .game-link{padding-block:1px}
+}
+@media(orientation:landscape) and (max-height:540px){
+  .page{grid-template-columns:36% 1fr;grid-template-rows:1fr auto;column-gap:20px;align-items:center;max-width:875px}
+  header{width:min(100%,65dvh);font-size:12px}
   h1{font-size:20px}
-  main{grid-area:1/2/3;gap:11px}
-  .game-link{padding-block:4px;min-height:63px}
-  .game-label,[data-theme=battle] .game-label{font-size:20px}
+  main{grid-area:1/2/3;align-self:stretch;gap:10px;padding-block:0 6px}
+  .game-label,[data-theme=battle] .game-label{font-size:19px}
+  .game-icon{width:40px}
   footer{font-size:14px}
 }
 @media(prefers-reduced-motion:reduce){

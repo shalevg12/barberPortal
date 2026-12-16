@@ -7,7 +7,7 @@ from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 PORTAL = "https://shalevg12.github.io/barberPortal/"
-SIZES = [(320, 568), (375, 667), (390, 844), (844, 390)]
+SIZES = [(320, 568), (375, 667), (390, 844), (375, 548), (414, 896), (430, 932), (568, 320), (844, 390)]
 
 
 def check_layout(page, selector):
@@ -19,9 +19,11 @@ def check_layout(page, selector):
             const hit = document.elementFromPoint((left+right)/2, (top+bottom)/2);
             return {left, top, right, bottom, height, visible: e.contains(hit)};
           })""")
-        assert boxes
+        assert len(boxes) == 4
+        assert page.evaluate("document.documentElement.scrollHeight <= innerHeight && document.documentElement.scrollWidth <= innerWidth"), (w,h)
+        assert page.locator('footer').bounding_box()['y'] < h
         for box in boxes:
-            assert box["visible"] and box["height"] > 0, (w, h, box)
+            assert box["visible"] and box["height"] >= 48, (w, h, box)
             assert box["left"] >= 0 and box["right"] <= w, (w, h, box)
             assert box["top"] >= 0 and box["bottom"] <= h, (w, h, box)
     page.set_viewport_size({"width": 390, "height": 844})
@@ -55,7 +57,7 @@ def run():
 
 
 def exercise(page):
-    expected = ["flappyBarber", "barber-battle", "templeRunMaspera"]
+    expected = ["gabay-racing", "flappyBarber", "templeRunMaspera", "barber-battle"]
     urls = [f"https://shalevg12.github.io/{name}/" for name in expected]
     page.goto("https://test.invalid/")
     assert page.get_attribute("link[rel=canonical]", "href") == PORTAL
@@ -65,7 +67,7 @@ def exercise(page):
         if js:
             page.route("**/games.js", lambda route: route.fulfill(path=ROOT / "games.js"))
             page.reload()
-            assert page.evaluate("window.BARBER_GAMES.length") == 3
+            assert page.evaluate("window.BARBER_GAMES.length") == 4
         assert page.locator(".game-link").all_text_contents() == fallback
         assert page.locator(".game-link").evaluate_all("els=>els.map(e=>e.href)") == urls
         check_layout(page, ".game-link")
