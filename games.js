@@ -1,7 +1,22 @@
 /* Add, remove or reorder games here. The printed QR always points to this portal. */
 window.BARBER_GAMES = [
   {
+    id: "flappy-barber",
+    portalName: "ציפור מספרה",
+    icon: "🐤",
+    name: "פלפי ברבר",
+    englishName: "FLAPPY BARBER",
+    label: "מי יעוף הכי רחוק?",
+    symbol: "🪽 💈",
+    description: "בחרו את אבי או קוקו, עופו בין עמודי המספרה ונסו לשבור את השיא!",
+    category: "תעופה • ארקייד",
+    theme: "flappy",
+    url: "https://shalevg12.github.io/flappyBarber/"
+  },
+  {
     id: "barber-battle",
+    portalName: "אבן נייר ומספריים",
+    icon: "✌️",
     name: "קרב המספריים",
     englishName: "BARBER BATTLE",
     label: "אבי VS קוקו",
@@ -13,6 +28,8 @@ window.BARBER_GAMES = [
   },
   {
     id: "temple-run-maspera",
+    portalName: "טמפל מספרה",
+    icon: "🏃",
     name: "מרוץ המספרה",
     englishName: "TEMPLE RUN MASPERA",
     label: "רצים עד לניצחון",
@@ -21,16 +38,5 @@ window.BARBER_GAMES = [
     category: "ריצה • שיאים ואתגרים",
     theme: "run",
     url: "https://shalevg12.github.io/templeRunMaspera/"
-  },
-  {
-    id: "flappy-barber",
-    name: "פלפי ברבר",
-    englishName: "FLAPPY BARBER",
-    label: "מי יעוף הכי רחוק?",
-    symbol: "🪽 💈",
-    description: "בחרו את אבי או קוקו, עופו בין עמודי המספרה ונסו לשבור את השיא!",
-    category: "תעופה • ארקייד",
-    theme: "flappy",
-    url: "https://shalevg12.github.io/flappyBarber/"
   }
 ];
