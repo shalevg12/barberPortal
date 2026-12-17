@@ -8,7 +8,7 @@
   <meta property="og:title" content="מספרת גבאי 🎮 | המשחקים של אבי וקוקו">
   <meta property="og:description" content="מי נוהג ככה?! אבי וקוקו עולים על כיסאות המרוץ בגבאי רייסינג. בואו לשחק בכל ארבעת משחקי המספרה!">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://shalevg12.github.io/barberPortal/">
+  <meta property="og:url" content="https://shalevg12.github.io/arcade-platform/">
   <meta property="og:site_name" content="מספרת גבאי">
   <meta property="og:locale" content="he_IL">
   <meta property="og:image" content="https://shalevg12.github.io/barberPortal/assets/masperet-gabay-arcade-v4.jpg">
@@ -22,67 +22,19 @@
   <meta name="twitter:description" content="גבאי רייסינג, ציפור מספרה, טמפל מספרה ואבן נייר ומספריים — בוחרים ומשחקים!">
   <meta name="twitter:image" content="https://shalevg12.github.io/barberPortal/assets/masperet-gabay-arcade-v4.jpg">
   <meta name="twitter:image:alt" content="אבי וקוקו על כיסאות מרוץ במספרת גבאי — גבאי רייסינג, ציפור מספרה, טמפל מספרה ואבן נייר ומספריים">
-  <link rel="canonical" href="https://shalevg12.github.io/barberPortal/">
+  <link rel="canonical" href="https://shalevg12.github.io/arcade-platform/">
   <title>מספרת גבאי | המשחקים של אבי וקוקו</title>
-  <link rel="stylesheet" href="assets/shop.css">
-  <script defer src="assets/barbers.js"></script>
-  <script defer src="assets/welcome.js"></script>
+  <meta http-equiv="refresh" content="0;url=https://shalevg12.github.io/arcade-platform/">
+  <style>
+    body{margin:0;min-height:100dvh;display:grid;place-items:center;background:#63d9ff;color:#102944;font:800 22px/1.4 system-ui,sans-serif;text-align:center}
+    a{color:inherit}
+  </style>
+  <script>
+    // The printed QR code points here. Send everyone to the new arcade, keeping any ?query or #hash.
+    location.replace("https://shalevg12.github.io/arcade-platform/" + location.search + location.hash);
+  </script>
 </head>
 <body>
-  <div class="page">
-    <header>
-      <div class="hosts" aria-hidden="true">
-        <img id="avi" src="assets/avi-face.webp" alt="">
-        <img id="koko" src="assets/koko-face.webp" alt="">
-        <canvas id="duo" width="780" height="528"></canvas>
-      </div>
-      <p class="greeting">מי הבא בתור?</p>
-      <h1>משחקי המספרה</h1>
-      <p class="subtitle">אבי × קוקו</p>
-    </header>
-    <main id="games" aria-label="בחירת משחק">
-      <a class="game-link" data-theme="racing" href="https://shalevg12.github.io/gabay-racing/"><span class="game-icon" aria-hidden="true"></span><span class="game-label">גבאי רייסינג<small>מי נוהג ככה?!</small></span><span class="arrow" aria-hidden="true">←</span></a>
-      <a class="game-link" data-theme="flappy" href="https://shalevg12.github.io/flappyBarber/"><span class="game-icon" aria-hidden="true">🐤</span><span class="game-label">ציפור מספרה<small>נגיעה אחת ועפים</small></span><span class="arrow" aria-hidden="true">←</span></a>
-      <a class="game-link" data-theme="run" href="https://shalevg12.github.io/templeRunMaspera/"><span class="game-icon" aria-hidden="true">🏃</span><span class="game-label">טמפל מספרה<small>קופצים, מחליקים ואוספים</small></span><span class="arrow" aria-hidden="true">←</span></a>
-      <a class="game-link" data-theme="battle" href="https://shalevg12.github.io/barber-battle/"><span class="game-icon" aria-hidden="true">✌️</span><span class="game-label">אבן נייר ומספריים<small>מי הראשון שיגיע לשלוש?</small></span><span class="arrow" aria-hidden="true">←</span></a>
-    </main>
-
-    <footer>העיקר הבריאות והתסרוקת <span class="footer-heart">♥</span></footer>
-  </div>
-  <script src="games.js"></script>
-  <script>
-    (() => {
-      const games = window.BARBER_GAMES;
-      if (!Array.isArray(games) || !games.length) return;
-
-      const links = games
-        .filter(game => typeof game.url === "string" && /^https:\/\//.test(game.url))
-        .map(game => {
-          const link = document.createElement("a");
-          link.className = "game-link";
-          link.dataset.theme = game.theme;
-          link.href = game.url;
-          const icon = document.createElement("span");
-          icon.className = "game-icon";
-          icon.setAttribute("aria-hidden", "true");
-          icon.textContent = game.icon ?? "🎮";
-          const label = document.createElement("span");
-          label.className = "game-label";
-          label.textContent = game.portalName || game.name || "משחק";
-          if (game.hint) {
-            const hint = document.createElement('small');
-            hint.textContent = game.hint;
-            label.append(hint);
-          }
-          const arrow = document.createElement("span");
-          arrow.className = "arrow";
-          arrow.setAttribute("aria-hidden", "true");
-          arrow.textContent = "←";
-          link.append(icon, label, arrow);
-          return link;
-        });
-      if (links.length) document.getElementById("games").replaceChildren(...links);
-    })();
-  </script>
+  <p>עוברים למשחקי המספרה…<br><a href="https://shalevg12.github.io/arcade-platform/">לחצו כאן אם זה לא קורה</a></p>
 </body>
 </html>
